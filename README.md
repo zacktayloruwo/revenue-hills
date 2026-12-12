@@ -61,3 +61,7 @@ The fourth tab shows the accounting decomposition of residential rates (`R/05k_d
 `technical_note.html` is likewise a copy of `docs/technical_note.html`; `R/09_export_site.R` refreshes both copies.
 
 `revenue_hills_report.html` is a copy of `output/revenue_hills_report.html`, refreshed the same way.
+
+## Publishing
+
+The folder is a git repository (its git data is kept outside Google Drive, in `~/git-dirs/revenue-hills.git`) pushed to `github.com/zacktayloruwo/revenue-hills` and served by GitHub Pages at https://zacktayloruwo.github.io/revenue-hills/. To update the live site after the pipeline has rewritten this folder: `git add -A`, `git commit -m "Update"`, `git push`.
