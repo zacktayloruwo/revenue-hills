@@ -44,10 +44,14 @@ municipal panels for Alberta, British Columbia, Ontario and Quebec. We
 would like an assessment of the identification argument below and advice
 on a better design.</p>
 <p><strong>Summary.</strong> The contemporaneous elasticity of the
-assessed base with respect to the rate is large and negative (−0.28 to
-−1.01), as in the original. We think most of it is not behavioural:
-councils fix the levy and solve for the rate, so the rate is
-approximately levy/base and the regression recovers the reassessment
+assessed base with respect to the rate is large and negative wherever
+assessed values are being revalued (−0.28 to −1.02 for residential
+property in Alberta, British Columbia and Quebec; −0.78 in Ontario’s
+reassessment and phase-in years), as in the original. Ontario’s main
+estimates are taken from the years in which its assessed values were
+frozen, where the coefficient is −0.06. We think most of it is not
+behavioural: councils fix the levy and solve for the rate, so the rate
+is approximately levy/base and the regression recovers the reassessment
 cycle. Estimates using predetermined rates, physical outcomes and
 outcomes measured outside the assessment roll are near zero.</p>
 <h2 id="data">Data</h2>
@@ -160,7 +164,12 @@ measured physically.</li>
 </ol>
 <h2 id="results">Results</h2>
 <p>Coefficient on the rate change; clustered standard errors in
-parentheses.</p>
+parentheses. <strong>Ontario’s columns use frozen-assessment years
+only</strong> (2005, 2007, 2008 and 2021–2025; models 5 and 6 use
+2021–2025 because the controls start in 2009). In those years assessed
+values do not change, so the base moves only through physical change and
+the coefficient is free of revaluation arithmetic. Ontario’s all-year
+estimates are given under the tables for comparison.</p>
 <p><strong>Residential</strong></p>
 <table>
 <colgroup>
@@ -184,42 +193,42 @@ parentheses.</p>
 <td>1. Baseline (same-year rate)</td>
 <td>−0.28 (0.03)</td>
 <td>−1.02 (0.04)</td>
-<td>−0.69 (0.03)</td>
+<td>−0.06 (0.02)</td>
 <td>−0.44 (0.02)</td>
 </tr>
 <tr>
 <td>2. Lagged rate change, Δ ln τ at t−1</td>
 <td>−0.05 (0.01)</td>
 <td>−0.31 (0.03)</td>
-<td>−0.22 (0.02)</td>
+<td>−0.05 (0.01)</td>
 <td>0.08 (0.01)</td>
 </tr>
 <tr>
 <td>3. 2SLS, instrument = change in externally set rate</td>
 <td>−0.34 (0.06)</td>
 <td>−0.92 (0.09)</td>
-<td>−0.73 (0.10)</td>
+<td>0.30 (0.08)</td>
 <td>n/a</td>
 </tr>
 <tr>
 <td>4. Region × year effects (CMA/CA, else census division)</td>
 <td>−0.24 (0.03)</td>
 <td>−0.94 (0.07)</td>
-<td>−0.37 (0.04)</td>
+<td>−0.07 (0.03)</td>
 <td>−0.38 (0.02)</td>
 </tr>
 <tr>
 <td>5. Region × year effects + all controls</td>
 <td>−0.24 (0.03)</td>
 <td>−0.86 (0.08)</td>
-<td>−0.21 (0.03)</td>
+<td>−0.07 (0.04)</td>
 <td>−0.40 (0.02)</td>
 </tr>
 <tr>
 <td>6. As 5, lagged rate change</td>
 <td>−0.02 (0.02)</td>
 <td>−0.03 (0.05)</td>
-<td>−0.12 (0.02)</td>
+<td>−0.05 (0.02)</td>
 <td>0.12 (0.02)</td>
 </tr>
 </tbody>
@@ -247,28 +256,28 @@ parentheses.</p>
 <td>1. Baseline</td>
 <td>−0.21 (0.03)</td>
 <td>−0.39 (0.06)</td>
-<td>−0.38 (0.06)</td>
+<td>0.07 (0.07)</td>
 <td>−0.37 (0.02)</td>
 </tr>
 <tr>
 <td>2. Lagged rate change</td>
 <td>−0.04 (0.02)</td>
 <td>−0.15 (0.03)</td>
-<td>−0.02 (0.03)</td>
+<td>−0.02 (0.04)</td>
 <td>0.13 (0.02)</td>
 </tr>
 <tr>
 <td>5. Region × year effects + all controls</td>
 <td>−0.20 (0.03)</td>
 <td>−0.14 (0.08)</td>
-<td>−0.13 (0.06)</td>
+<td>0.08 (0.13)</td>
 <td>−0.31 (0.04)</td>
 </tr>
 <tr>
 <td>6. As 5, lagged rate change</td>
 <td>−0.03 (0.03)</td>
 <td>−0.09 (0.05)</td>
-<td>0.00 (0.04)</td>
+<td>0.05 (0.10)</td>
 <td>0.06 (0.02)</td>
 </tr>
 </tbody>
@@ -279,6 +288,17 @@ services, licence revenue, provincial and federal transfers per capita,
 population, and the other class’s base. Ontario controls start in 2009.
 The crime index, added separately, moves no coefficient by more than
 0.01.</p>
+<p><strong>Ontario, all years, for comparison</strong>
+(<code>output/tables/estimates.csv</code>). Residential models 1 to 6:
+−0.69 (0.03), −0.22 (0.02), −0.73 (0.10), −0.37 (0.04), −0.21 (0.03),
+−0.12 (0.02). Business models 1, 2, 5, 6: −0.38 (0.06), −0.02 (0.03),
+−0.13 (0.06), 0.00 (0.04). The frozen-year estimates are in
+<code>output/tables/ontario_frozen_estimates.csv</code>. One frozen-year
+result is not near zero: the residential 2SLS coefficient is positive,
+0.30 (0.08), with a first-stage F of 170. In frozen years the externally
+set rate moves mostly through education-rate resets, which the province
+times to assessment changes, so we do not read this as a behavioural
+response; we would welcome a view on it.</p>
 <p><strong>Tests of the mechanical interpretation</strong></p>
 <table>
 <colgroup>
@@ -296,7 +316,8 @@ The crime index, added separately, moves no coefficient by more than
 <td>Ontario, years with no change in assessed values (2005, 2007, 2008,
 2021–2025) vs reassessment and phase-in years</td>
 <td>Residential −0.06 (0.02) vs −0.78 (0.03); business 0.07 (0.07) vs
-−0.49 (0.08)</td>
+−0.49 (0.08). The frozen-year figures are the Ontario baseline in the
+tables above</td>
 </tr>
 <tr>
 <td>Ontario, five-year rolling windows, residential</td>
@@ -495,14 +516,19 @@ either direction.</p>
 population and urban setting show larger same-year coefficients in
 larger and more urban municipalities in most comparisons, which is also
 where reassessment-driven variation is largest. Using the lagged rate
-over the most recent eight years, 1 + β is 0.96 (Alberta), 0.71 (BC),
-0.77 (Ontario) and 1.08 (Quebec) for the residential class, and 0.98,
-0.90, 0.93 and 1.13 for business; the lowest group value is 0.36
-(Ontario residential, municipalities of 100,000 and over). A
-semi-elasticity version (Δ ln B on Δτ in percentage points, peak at
-−1/coefficient) puts lagged-measure peak rates at 4.9% (BC) and 7.6%
-(Ontario) against median rates of 0.59% and 1.37%, far outside the
-support of the data.</p>
+over the most recent eight years, 1 + β is 0.96 (Alberta), 0.71 (BC) and
+1.08 (Quebec) for the residential class, and 0.98, 0.90 and 1.13 for
+business. For Ontario, using frozen-assessment years, it is 0.95
+(residential) and 0.98 (business); over its most recent eight years,
+which include the 2018–2020 phase-in, the figures are 0.77 and 0.93, and
+the lowest group value is 0.36 (residential, municipalities of 100,000
+and over). A semi-elasticity version (Δ ln B on Δτ in percentage points,
+peak at −1/coefficient) puts lagged-measure peak rates at 4.9% (BC) and,
+on frozen-assessment years, 31.8% (Ontario; 7.6% on all years) against
+median rates of 0.59% and 1.37%, far outside the support of the data.
+Ontario’s frozen-year business coefficients are not distinguishable from
+zero, so no business peak can be located
+(<code>output/tables/ontario_frozen_hill.csv</code>).</p>
 <p><strong>A first attempt at outside variation: Ontario’s business
 education tax cuts.</strong> The province sets the education rate on
 business property. Rates differed widely across municipalities in 2007
@@ -734,7 +760,9 @@ slightly.</p>
 <li>The baseline coefficient is not an elasticity of the tax base. It
 tracks the frequency of reassessment across provinces (BC annual, about
 −1; Alberta, where the base is an equalized measure one step removed
-from the roll, about −0.2 to −0.3) and within Ontario over time.</li>
+from the roll, about −0.2 to −0.3) and within Ontario over time, which
+is why Ontario’s main estimates are taken from frozen-assessment
+years.</li>
 <li>The lagged-rate coefficients (0 to −0.3) are an upper bound on the
 short-run behavioural response in absolute value, since multi-year
 phase-ins and persistent price trends still contaminate them (see the
