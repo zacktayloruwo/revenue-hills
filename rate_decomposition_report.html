@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-12" />
+  <title>What accounts for differences in residential property tax rates</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">body{max-width:52rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 Georgia,serif;color:#222}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:1.8rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse;font:13.5px/1.35 -apple-system,Helvetica,Arial,sans-serif;margin:1rem 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid #ddd;padding:4px 9px;text-align:left;vertical-align:top}th{border-bottom:2px solid #888}
+code{font-size:.88em}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">What accounts for differences in residential property
+tax rates</h1>
+<p class="subtitle">An accounting decomposition for municipalities in
+Alberta, British Columbia, Ontario and Quebec</p>
+<p class="date">12 December 2026</p>
+</header>
+<h2 id="summary">Summary</h2>
+<p>This report asks why some municipalities charge homeowners a higher
+property tax rate than others, and why rates have moved. It does so with
+arithmetic, not a statistical model: the residential rate for municipal
+purposes can be decomposed into spending, the revenue that offsets
+spending, the size of the residential tax base, and how the tax is
+shared with other property. The split shows how large each piece is. It
+does not show what would happen if a piece changed.</p>
+<ul>
+<li><strong>Home value per resident is the main reason rates
+differ.</strong> Municipalities with more residential value per resident
+charge lower rates. Its share of the variation in rates is 0.71 to 1.03,
+depending on the province, where 1 would mean it moves one-for-one with
+rates.</li>
+<li><strong>Spending is second in three provinces.</strong>
+Higher-spending municipalities charge higher rates in Ontario (0.51),
+British Columbia (0.39) and Quebec (0.31). In Alberta the relationship
+is reversed (−0.11), because the municipalities that spend most are
+those with large oil, gas and utilities bases.</li>
+<li><strong>Transfers go to places that would otherwise have high
+rates.</strong> They narrow differences in rates (British Columbia
+−0.52, Quebec −0.18, Ontario −0.14) and do not appear as a subsidy to
+low-rate places.</li>
+<li><strong>A large non-residential base goes with low residential rates
+in Alberta only</strong>, and there it is mostly oil, gas and utilities
+property (0.19), not ordinary business (0.08).</li>
+<li><strong>Business property is taxed more heavily than homes almost
+everywhere</strong>: the median ratio of the business rate to the
+residential rate is 3.20 in British Columbia, 1.73 in Alberta and 1.50
+in Ontario. Quebec’s is 1.00 because most of its municipalities set a
+single rate.</li>
+<li><strong>The ratio is not higher where more households own their
+home.</strong> It is higher where business property is a larger share of
+the base (British Columbia, Ontario, Quebec) and, in Alberta and Quebec,
+in larger municipalities.</li>
+<li><strong>Over 2019 to 2024, Ontario’s residential rates rose about
+15%</strong> as spending per resident grew and transfers covered less of
+it, while assessed values were frozen. Rates fell about 17% in British
+Columbia and 22% in Quebec because home values per resident rose faster
+than spending.</li>
+</ul>
+<h2 id="the-questions">The questions</h2>
+<p>The decomposition was built to put magnitudes on a set of working
+hypotheses about why municipalities set the rates they do:</p>
+<ol type="1">
+<li>Municipal politicians are more sensitive to resident owners, who
+vote, than to businesses, which cannot, and to tenants, who vote
+less.</li>
+<li>A large non-residential tax base may subsidize lower residential
+taxes.</li>
+<li>Moving spending onto user fees may make room to raise property
+taxes, or may allow them to stay low.</li>
+<li>Transfers may subsidize lower property taxes.</li>
+<li>The need to raise property taxes is related to the demand for
+spending.</li>
+</ol>
+<p>Two broader questions, how much room municipalities have to raise
+property taxes and what keeps them from doing so, are addressed by the
+main revenue hills report. That report finds little sign, once the
+same-year arithmetic of levy budgeting is set aside, that erosion of the
+tax base is what limits rates, which is why this report turns to budgets
+and burden-sharing.</p>
+<h2 id="method">Method</h2>
+<h3 id="the-identity">The identity</h3>
+<p>For a municipality in a given year, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math>
+be spending,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+population,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+the property tax levied for municipal purposes,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>r</mi></msub><annotation encoding="application/x-tex">B_r</annotation></semantics></math>
+the residential tax base,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math>
+the whole taxable base,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><msub><mi>B</mi><mi>r</mi></msub><mi>/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">b = B_r/B</annotation></semantics></math>
+the residential share of the base, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math>
+the average rate on all other property divided by the residential rate.
+Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><msub><mi>τ</mi><mi>r</mi></msub><mi>B</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><mi>b</mi><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">L = \tau_r B\,[\,b + \rho(1-b)\,]</annotation></semantics></math>,
+the residential rate is</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>r</mi></msub><mo>=</mo><mfrac><mi>E</mi><mi>N</mi></mfrac><mo>×</mo><mfrac><mi>L</mi><mi>E</mi></mfrac><mo>×</mo><mfrac><mn>1</mn><mrow><msub><mi>B</mi><mi>r</mi></msub><mi>/</mi><mi>N</mi></mrow></mfrac><mo>×</mo><mfrac><mi>b</mi><mrow><mi>b</mi><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau_r = \frac{E}{N}\times\frac{L}{E}\times\frac{1}{B_r/N}\times\frac{b}{b+\rho(1-b)}</annotation></semantics></math></p>
+<p>This holds exactly for every municipality-year. Taking logs gives
+pieces that add up:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Formula</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spending per resident</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>E</mi><mi>/</mi><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(E/N)</annotation></semantics></math></td>
+<td>More spending per resident, higher rate</td>
+</tr>
+<tr>
+<td>Transfers, fees, developer revenue, other revenue and surplus</td>
+<td>shares of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(L/E)</annotation></semantics></math></td>
+<td>Revenue other than the property tax lowers the rate</td>
+</tr>
+<tr>
+<td>Residential base per resident</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>B</mi><mi>r</mi></msub><mi>/</mi><mi>N</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">-\ln(B_r/N)</annotation></semantics></math></td>
+<td>More home value per resident, lower rate</td>
+</tr>
+<tr>
+<td>Presence of other property</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">\ln b</annotation></semantics></math></td>
+<td>Other property lowers the rate even if taxed at the same rate as
+homes</td>
+</tr>
+<tr>
+<td>Other property taxed more heavily</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><mi>b</mi><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">-\ln[\,b+\rho(1-b)\,]</annotation></semantics></math></td>
+<td>A higher rate on other property lowers the residential rate
+further</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Splitting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(L/E)</annotation></semantics></math>.</strong>
+The property tax share of spending is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>/</mi><mi>E</mi><mo>=</mo><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>+</mo><mi>F</mi><mo>+</mo><mi>D</mi><mo>+</mo><mi>O</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">L/E = 1 - (T + F + D + O)/E</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+is transfers,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+fees and charges (sales of services, licences, permits and fines),
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>
+developer revenue and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo>=</mo><mi>E</mi><mo>−</mo><mi>L</mi><mo>−</mo><mi>T</mi><mo>−</mo><mi>F</mi><mo>−</mo><mi>D</mi></mrow><annotation encoding="application/x-tex">O = E - L - T - F - D</annotation></semantics></math>
+everything else (other revenue less any surplus).
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>L</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ln(L/E)</annotation></semantics></math>
+is divided among the four in proportion to each one’s share of spending.
+The division is unstable when the property tax nearly equals spending,
+so municipality-years with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mo>−</mo><mi>L</mi><mi>/</mi><mi>E</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">|1 - L/E| \le 0.02</annotation></semantics></math>
+are dropped, as are those where the property tax is under 5% or over
+150% of spending.</p>
+<p><strong>Splitting the heavier taxation of other property.</strong>
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>ρ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msub><mi>x</mi><mrow><mi>b</mi><mi>u</mi><mi>s</mi></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mi>e</mi><mi>n</mi><mi>e</mi><mi>r</mi><mi>g</mi><mi>y</mi></mrow></msub><mo>+</mo><msub><mi>x</mi><mrow><mi>r</mi><mi>e</mi><mi>s</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">b + \rho(1-b) = 1 + x_{bus} + x_{energy} + x_{rest}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>k</mi></msub><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>×</mo></mrow><annotation encoding="application/x-tex">x_k = (\rho_k - 1)\times</annotation></semantics></math>
+class
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>’s
+share of the base. The piece is split in sequence: business first, then
+Alberta’s oil, gas and utilities class, then all remaining property
+(farm, forest, vacant and similar). The split is exact but depends
+slightly on the order.</p>
+<h3 id="summarizing-across-municipalities">Summarizing across
+municipalities</h3>
+<p>For differences between municipalities, each piece and the log rate
+are averaged over 2017 to 2019 and expressed as deviations from the
+provincial mean. The <strong>share</strong> reported for a piece is its
+covariance with the log rate divided by the variance of the log rate.
+Shares sum to one within a province. A share near one means the piece
+moves almost one-for-one with rates; a negative share means the piece
+works against the pattern, so that high-rate municipalities have more of
+something that lowers rates.</p>
+<p>For changes, the same pieces are differenced between two years (2014
+to 2019 and 2019 to 2024) and averaged across municipalities. Because
+the identity is exact, the average changes in the pieces add up to the
+average change in the log rate.</p>
+<p>The years 2017 to 2019 are used for levels because they precede
+pandemic transfers and British Columbia’s one-time grants of 2020 and
+2023. Quebec’s rates by class begin in 2017, so it has the second span
+of change only.</p>
+<h3 id="data">Data</h3>
+<p>All inputs are in the project’s municipal panel
+(<code>data/panel.csv</code>). The levy and base are for
+<strong>municipal purposes only</strong>, summed over property classes;
+school and other bodies’ taxes are excluded. Spending is total expenses
+as reported in each province’s financial returns. Population is the
+provincial return’s figure.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Province</th>
+<th style="text-align: left;">Municipality-years</th>
+<th style="text-align: left;">Municipalities</th>
+<th style="text-align: left;">Years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Alberta</td>
+<td style="text-align: left;">4,340</td>
+<td style="text-align: left;">350</td>
+<td style="text-align: left;">2009–2024</td>
+</tr>
+<tr>
+<td style="text-align: left;">British Columbia</td>
+<td style="text-align: left;">2,471</td>
+<td style="text-align: left;">159</td>
+<td style="text-align: left;">2009–2024</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ontario</td>
+<td style="text-align: left;">6,672</td>
+<td style="text-align: left;">414</td>
+<td style="text-align: left;">2009–2025</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quebec</td>
+<td style="text-align: left;">8,307</td>
+<td style="text-align: left;">1,106</td>
+<td style="text-align: left;">2017–2024</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-business-to-residential-ratio">The business-to-residential
+ratio</h3>
+<p>The ratio is the municipal-purpose rate on business property
+(commercial and industrial) divided by the residential rate, averaged
+over 2017 to 2019. Its log is regressed, within each province, on the
+share of households that own their home, log population, the business
+share of the base and log median household income (2021 Census), with
+heteroskedasticity-robust standard errors. These are cross-sectional
+associations.</p>
+<h2 id="findings">Findings</h2>
+<h3 id="why-rates-differ-across-municipalities">Why rates differ across
+municipalities</h3>
+<p>Share of the variation in residential rates that moves with each
+piece, 2017 to 2019. Columns sum to one.</p>
+<table>
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Piece</th>
+<th style="text-align: right;">AB</th>
+<th style="text-align: right;">BC</th>
+<th style="text-align: right;">ON</th>
+<th style="text-align: right;">QC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Spending per resident</td>
+<td style="text-align: right;">−0.11</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.31</td>
+</tr>
+<tr>
+<td style="text-align: left;">Transfers from other governments</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">−0.52</td>
+<td style="text-align: right;">−0.14</td>
+<td style="text-align: right;">−0.18</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fees and charges</td>
+<td style="text-align: right;">−0.20</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">−0.05</td>
+</tr>
+<tr>
+<td style="text-align: left;">Developer revenue</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Other revenue and surplus</td>
+<td style="text-align: right;">−0.16</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">−0.07</td>
+<td style="text-align: right;">0.08</td>
+</tr>
+<tr>
+<td style="text-align: left;">Residential base per resident</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td style="text-align: left;">Presence of other property (at equal
+rates)</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">−0.12</td>
+<td style="text-align: right;">−0.01</td>
+<td style="text-align: right;">−0.07</td>
+</tr>
+<tr>
+<td style="text-align: left;">Business taxed more heavily than
+homes</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">−0.16</td>
+<td style="text-align: right;">−0.03</td>
+<td style="text-align: right;">−0.01</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oil, gas and utilities taxed more heavily
+(Alberta)</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Farm, forest and other property taxed
+differently</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">−0.04</td>
+<td style="text-align: right;">−0.00</td>
+</tr>
+</tbody>
+</table>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 20%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Province</th>
+<th style="text-align: left;">Municipalities</th>
+<th style="text-align: left;">Spread of residential rates (SD of
+log)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Alberta</td>
+<td style="text-align: left;">339</td>
+<td style="text-align: left;">0.62</td>
+</tr>
+<tr>
+<td style="text-align: left;">British Columbia</td>
+<td style="text-align: left;">158</td>
+<td style="text-align: left;">0.50</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ontario</td>
+<td style="text-align: left;">414</td>
+<td style="text-align: left;">0.62</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quebec</td>
+<td style="text-align: left;">1,094</td>
+<td style="text-align: left;">0.30</td>
+</tr>
+</tbody>
+</table>
+<p>The table below shows the underlying quantities for municipalities
+grouped into quarters by their residential rate (medians within each
+quarter).</p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 12%" />
+<col style="width: 13%" />
+<col style="width: 12%" />
+<col style="width: 5%" />
+<col style="width: 2%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Province</th>
+<th style="text-align: left;">Quarter by rate</th>
+<th style="text-align: left;">Residential rate</th>
+<th style="text-align: left;">Spending per resident</th>
+<th style="text-align: left;">Home value per resident</th>
+<th style="text-align: left;">Tax share of spending</th>
+<th style="text-align: left;">Transfers</th>
+<th style="text-align: left;">Fees</th>
+<th style="text-align: left;">Homes’ share of base</th>
+<th style="text-align: left;">Business ÷ home rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Alberta</td>
+<td style="text-align: left;">Lowest</td>
+<td style="text-align: left;">0.28%</td>
+<td style="text-align: left;">$4,070</td>
+<td style="text-align: left;">$195,000</td>
+<td style="text-align: left;">66%</td>
+<td style="text-align: left;">8%</td>
+<td style="text-align: left;">6%</td>
+<td style="text-align: left;">67%</td>
+<td style="text-align: left;">3.33</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alberta</td>
+<td style="text-align: left;">Second</td>
+<td style="text-align: left;">0.57%</td>
+<td style="text-align: left;">$2,940</td>
+<td style="text-align: left;">$117,000</td>
+<td style="text-align: left;">46%</td>
+<td style="text-align: left;">6%</td>
+<td style="text-align: left;">25%</td>
+<td style="text-align: left;">75%</td>
+<td style="text-align: left;">1.95</td>
+</tr>
+<tr>
+<td style="text-align: left;">Alberta</td>
+<td style="text-align: left;">Third</td>
+<td style="text-align: left;">0.80%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>650</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2,650                |</annotation></semantics></math>
+89,000</td>
+<td style="text-align: left;">39%</td>
+<td style="text-align: left;">8%</td>
+<td style="text-align: left;">29%</td>
+<td style="text-align: left;">80%</td>
+<td style="text-align: left;">1.66</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Alberta</td>
+<td style="text-align: left;">Highest</td>
+<td style="text-align: left;">1.14%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>030</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">3,030                |</annotation></semantics></math>
+61,000</td>
+<td style="text-align: left;">33%</td>
+<td style="text-align: left;">9%</td>
+<td style="text-align: left;">28%</td>
+<td style="text-align: left;">82%</td>
+<td style="text-align: left;">1.31</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">British Columbia</td>
+<td style="text-align: left;">Lowest</td>
+<td style="text-align: left;">0.22%</td>
+<td style="text-align: left;">$1,810</td>
+<td style="text-align: left;">$274,000</td>
+<td style="text-align: left;">54%</td>
+<td style="text-align: left;">9%</td>
+<td style="text-align: left;">33%</td>
+<td style="text-align: left;">88%</td>
+<td style="text-align: left;">3.33</td>
+</tr>
+<tr>
+<td style="text-align: left;">British Columbia</td>
+<td style="text-align: left;">Second</td>
+<td style="text-align: left;">0.33%</td>
+<td style="text-align: left;">$1,980</td>
+<td style="text-align: left;">$159,000</td>
+<td style="text-align: left;">48%</td>
+<td style="text-align: left;">18%</td>
+<td style="text-align: left;">34%</td>
+<td style="text-align: left;">87%</td>
+<td style="text-align: left;">2.97</td>
+</tr>
+<tr>
+<td style="text-align: left;">British Columbia</td>
+<td style="text-align: left;">Third</td>
+<td style="text-align: left;">0.43%</td>
+<td style="text-align: left;">$2,600</td>
+<td style="text-align: left;">$111,000</td>
+<td style="text-align: left;">48%</td>
+<td style="text-align: left;">21%</td>
+<td style="text-align: left;">28%</td>
+<td style="text-align: left;">83%</td>
+<td style="text-align: left;">3.83</td>
+</tr>
+<tr>
+<td style="text-align: left;">British Columbia</td>
+<td style="text-align: left;">Highest</td>
+<td style="text-align: left;">0.65%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>690</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2,690                |</annotation></semantics></math>
+78,000</td>
+<td style="text-align: left;">41%</td>
+<td style="text-align: left;">32%</td>
+<td style="text-align: left;">30%</td>
+<td style="text-align: left;">79%</td>
+<td style="text-align: left;">3.22</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ontario</td>
+<td style="text-align: left;">Lowest</td>
+<td style="text-align: left;">0.38%</td>
+<td style="text-align: left;">$1,310</td>
+<td style="text-align: left;">$168,000</td>
+<td style="text-align: left;">60%</td>
+<td style="text-align: left;">10%</td>
+<td style="text-align: left;">24%</td>
+<td style="text-align: left;">85%</td>
+<td style="text-align: left;">1.50</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ontario</td>
+<td style="text-align: left;">Second</td>
+<td style="text-align: left;">0.63%</td>
+<td style="text-align: left;">$1,600</td>
+<td style="text-align: left;">$118,000</td>
+<td style="text-align: left;">57%</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">25%</td>
+<td style="text-align: left;">84%</td>
+<td style="text-align: left;">1.51</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ontario</td>
+<td style="text-align: left;">Third</td>
+<td style="text-align: left;">0.93%</td>
+<td style="text-align: left;">$2,330</td>
+<td style="text-align: left;">$101,000</td>
+<td style="text-align: left;">54%</td>
+<td style="text-align: left;">18%</td>
+<td style="text-align: left;">22%</td>
+<td style="text-align: left;">83%</td>
+<td style="text-align: left;">1.35</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ontario</td>
+<td style="text-align: left;">Highest</td>
+<td style="text-align: left;">1.52%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mn>310</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">3,310                |</annotation></semantics></math>
+67,000</td>
+<td style="text-align: left;">46%</td>
+<td style="text-align: left;">24%</td>
+<td style="text-align: left;">26%</td>
+<td style="text-align: left;">84%</td>
+<td style="text-align: left;">1.69</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Quebec</td>
+<td style="text-align: left;">Lowest</td>
+<td style="text-align: left;">0.59%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mn>920</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">1,920                |</annotation></semantics></math>
+90,000</td>
+<td style="text-align: left;">35%</td>
+<td style="text-align: left;">6%</td>
+<td style="text-align: left;">2%</td>
+<td style="text-align: left;">92%</td>
+<td style="text-align: left;">1.00</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Quebec</td>
+<td style="text-align: left;">Second</td>
+<td style="text-align: left;">0.75%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>110</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2,110                |</annotation></semantics></math>
+80,000</td>
+<td style="text-align: left;">37%</td>
+<td style="text-align: left;">6%</td>
+<td style="text-align: left;">3%</td>
+<td style="text-align: left;">91%</td>
+<td style="text-align: left;">1.00</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Quebec</td>
+<td style="text-align: left;">Third</td>
+<td style="text-align: left;">0.90%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>220</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2,220                |</annotation></semantics></math>
+65,000</td>
+<td style="text-align: left;">32%</td>
+<td style="text-align: left;">11%</td>
+<td style="text-align: left;">3%</td>
+<td style="text-align: left;">90%</td>
+<td style="text-align: left;">1.00</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Quebec</td>
+<td style="text-align: left;">Highest</td>
+<td style="text-align: left;">1.11%</td>
+<td style="text-align: left;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>,</mo><mn>460</mn><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2,460                |</annotation></semantics></math>
+52,000</td>
+<td style="text-align: left;">31%</td>
+<td style="text-align: left;">14%</td>
+<td style="text-align: left;">3%</td>
+<td style="text-align: left;">87%</td>
+<td style="text-align: left;">1.00</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>In every province the lowest-rate quarter has several times the home
+value per resident of the highest-rate quarter. In Alberta’s lowest-rate
+quarter the property tax nonetheless covers 66% of spending, against 33%
+in the highest-rate quarter: those municipalities raise a great deal
+from property, but little of it from homes, which are only 67% of their
+base.</p>
+<h3 id="why-rates-changed">Why rates changed</h3>
+<p>Average change in each piece, in log points (0.10 is roughly 10%).
+The pieces add up to the change in the residential rate.</p>
+<p><strong>2014 to 2019</strong></p>
+<table>
+<colgroup>
+<col style="width: 63%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Piece</th>
+<th style="text-align: right;">AB</th>
+<th style="text-align: right;">BC</th>
+<th style="text-align: right;">ON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Spending per resident</td>
+<td style="text-align: right;">+0.16</td>
+<td style="text-align: right;">+0.14</td>
+<td style="text-align: right;">+0.15</td>
+</tr>
+<tr>
+<td style="text-align: left;">Transfers from other governments</td>
+<td style="text-align: right;">−0.01</td>
+<td style="text-align: right;">−0.33</td>
+<td style="text-align: right;">−0.03</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fees and charges</td>
+<td style="text-align: right;">+0.03</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Developer revenue</td>
+<td style="text-align: right;">+0.01</td>
+<td style="text-align: right;">−0.04</td>
+<td style="text-align: right;">+0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Other revenue and surplus</td>
+<td style="text-align: right;">−0.05</td>
+<td style="text-align: right;">+0.38</td>
+<td style="text-align: right;">+0.12</td>
+</tr>
+<tr>
+<td style="text-align: left;">Residential base per resident</td>
+<td style="text-align: right;">−0.05</td>
+<td style="text-align: right;">−0.28</td>
+<td style="text-align: right;">−0.22</td>
+</tr>
+<tr>
+<td style="text-align: left;">Presence of other property (at equal
+rates)</td>
+<td style="text-align: right;">+0.02</td>
+<td style="text-align: right;">+0.01</td>
+<td style="text-align: right;">−0.03</td>
+</tr>
+<tr>
+<td style="text-align: left;">Business taxed more heavily than
+homes</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.00</td>
+<td style="text-align: right;">+0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oil, gas and utilities taxed more heavily
+(Alberta)</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.00</td>
+<td style="text-align: right;">+0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Farm, forest and other property taxed
+differently</td>
+<td style="text-align: right;">−0.01</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.03</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Change in residential
+rate</strong></td>
+<td style="text-align: right;"><strong>+0.08</strong></td>
+<td style="text-align: right;"><strong>−0.11</strong></td>
+<td style="text-align: right;"><strong>+0.03</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>2019 to 2024</strong></p>
+<table>
+<colgroup>
+<col style="width: 56%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Piece</th>
+<th style="text-align: right;">AB</th>
+<th style="text-align: right;">BC</th>
+<th style="text-align: right;">ON</th>
+<th style="text-align: right;">QC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Spending per resident</td>
+<td style="text-align: right;">+0.16</td>
+<td style="text-align: right;">+0.24</td>
+<td style="text-align: right;">+0.17</td>
+<td style="text-align: right;">+0.13</td>
+</tr>
+<tr>
+<td style="text-align: left;">Transfers from other governments</td>
+<td style="text-align: right;">+0.04</td>
+<td style="text-align: right;">+0.04</td>
+<td style="text-align: right;">+0.10</td>
+<td style="text-align: right;">−0.03</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fees and charges</td>
+<td style="text-align: right;">−0.01</td>
+<td style="text-align: right;">−0.01</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">−0.04</td>
+</tr>
+<tr>
+<td style="text-align: left;">Developer revenue</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.04</td>
+<td style="text-align: right;">−0.02</td>
+<td style="text-align: right;">+0.01</td>
+</tr>
+<tr>
+<td style="text-align: left;">Other revenue and surplus</td>
+<td style="text-align: right;">−0.03</td>
+<td style="text-align: right;">−0.08</td>
+<td style="text-align: right;">−0.07</td>
+<td style="text-align: right;">+0.14</td>
+</tr>
+<tr>
+<td style="text-align: left;">Residential base per resident</td>
+<td style="text-align: right;">−0.13</td>
+<td style="text-align: right;">−0.42</td>
+<td style="text-align: right;">−0.03</td>
+<td style="text-align: right;">−0.45</td>
+</tr>
+<tr>
+<td style="text-align: left;">Presence of other property (at equal
+rates)</td>
+<td style="text-align: right;">+0.01</td>
+<td style="text-align: right;">+0.02</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">−0.01</td>
+</tr>
+<tr>
+<td style="text-align: left;">Business taxed more heavily than
+homes</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.00</td>
+<td style="text-align: right;">−0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Oil, gas and utilities taxed more heavily
+(Alberta)</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.00</td>
+<td style="text-align: right;">+0.00</td>
+<td style="text-align: right;">+0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;">Farm, forest and other property taxed
+differently</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">−0.00</td>
+<td style="text-align: right;">+0.00</td>
+<td style="text-align: right;">−0.00</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Change in residential
+rate</strong></td>
+<td style="text-align: right;"><strong>+0.04</strong></td>
+<td style="text-align: right;"><strong>−0.18</strong></td>
+<td style="text-align: right;"><strong>+0.14</strong></td>
+<td style="text-align: right;"><strong>−0.24</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In Ontario from 2019 to 2024, spending per resident added +0.17 and a
+falling transfer share added +0.10, while the residential base per
+resident, frozen at 2016 values, subtracted only 0.03. In British
+Columbia and Quebec, growth in home values per resident (0.42 and 0.45)
+outweighed growth in spending (+0.24 and +0.13), so rates fell even as
+tax bills rose.</p>
+<h3 id="business-against-residential-rates">Business against residential
+rates</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 10%" />
+<col style="width: 9%" />
+<col style="width: 9%" />
+<col style="width: 14%" />
+<col style="width: 7%" />
+<col style="width: 14%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Province</th>
+<th style="text-align: left;">Municipalities</th>
+<th style="text-align: left;">Median ratio</th>
+<th style="text-align: left;">Middle half</th>
+<th style="text-align: left;">Business taxed more</th>
+<th style="text-align: left;">Same rate</th>
+<th style="text-align: left;">Business taxed less</th>
+<th style="text-align: left;">Business share of base (median)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Alberta</td>
+<td style="text-align: left;">304</td>
+<td style="text-align: left;">1.73</td>
+<td style="text-align: left;">1.29 to 2.41</td>
+<td style="text-align: left;">88%</td>
+<td style="text-align: left;">12%</td>
+<td style="text-align: left;">1%</td>
+<td style="text-align: left;">13%</td>
+</tr>
+<tr>
+<td style="text-align: left;">British Columbia</td>
+<td style="text-align: left;">158</td>
+<td style="text-align: left;">3.20</td>
+<td style="text-align: left;">2.62 to 4.42</td>
+<td style="text-align: left;">99%</td>
+<td style="text-align: left;">1%</td>
+<td style="text-align: left;">0%</td>
+<td style="text-align: left;">14%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ontario</td>
+<td style="text-align: left;">413</td>
+<td style="text-align: left;">1.50</td>
+<td style="text-align: left;">1.20 to 1.81</td>
+<td style="text-align: left;">95%</td>
+<td style="text-align: left;">3%</td>
+<td style="text-align: left;">2%</td>
+<td style="text-align: left;">5%</td>
+</tr>
+<tr>
+<td style="text-align: left;">Quebec</td>
+<td style="text-align: left;">1,094</td>
+<td style="text-align: left;">1.00</td>
+<td style="text-align: left;">1.00 to 1.47</td>
+<td style="text-align: left;">35%</td>
+<td style="text-align: left;">65%</td>
+<td style="text-align: left;">0%</td>
+<td style="text-align: left;">9%</td>
+</tr>
+</tbody>
+</table>
+<p>Business property is taxed below residential in almost no
+municipality. Quebec’s median is 1.00 because about two-thirds of its
+municipalities set one rate for all property; among those that set
+separate rates, business is always taxed more.</p>
+<p>Log ratio regressed on municipal characteristics (standard errors in
+parentheses):</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Term</th>
+<th style="text-align: right;">AB</th>
+<th style="text-align: right;">BC</th>
+<th style="text-align: right;">ON</th>
+<th style="text-align: right;">QC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Home ownership, per 10 percentage
+points</td>
+<td style="text-align: right;">+0.07 (0.04)</td>
+<td style="text-align: right;">+0.02 (0.03)</td>
+<td style="text-align: right;">−0.02 (0.02)</td>
+<td style="text-align: right;">−0.06 (0.01)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Population (log)</td>
+<td style="text-align: right;">+0.10 (0.02)</td>
+<td style="text-align: right;">+0.02 (0.02)</td>
+<td style="text-align: right;">+0.01 (0.01)</td>
+<td style="text-align: right;">+0.14 (0.01)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Business share of the base</td>
+<td style="text-align: right;">−0.56 (0.36)</td>
+<td style="text-align: right;">+1.39 (0.41)</td>
+<td style="text-align: right;">+1.04 (0.27)</td>
+<td style="text-align: right;">+0.38 (0.08)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Median household income (log)</td>
+<td style="text-align: right;">+0.18 (0.20)</td>
+<td style="text-align: right;">+0.35 (0.20)</td>
+<td style="text-align: right;">+0.13 (0.08)</td>
+<td style="text-align: right;">+0.42 (0.06)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Municipalities</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">152</td>
+<td style="text-align: right;">405</td>
+<td style="text-align: right;">1,035</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading-against-the-hypotheses">Reading against the
+hypotheses</h2>
+<p><strong>Owners, tenants and businesses.</strong> Businesses carry a
+higher rate than homes nearly everywhere, which fits the idea that
+councils favour those who vote. But the ratio does not rise with home
+ownership: the coefficient is +0.07 in Alberta, +0.02 in British
+Columbia, −0.02 in Ontario and −0.06 in Quebec. The owner-versus-tenant
+part of the hypothesis could not be tested, because apartment buildings
+are not separated from other residential property in three of the four
+provinces’ data.</p>
+<p><strong>Non-residential base as a subsidy.</strong> Supported in
+Alberta, where the presence of other property and its heavier taxation
+together move with 54% of the variation in residential rates, most of it
+from oil, gas and utilities property that cannot relocate. Not supported
+elsewhere as a description of who has low rates: in British Columbia the
+signs are reversed, and in Ontario and Quebec the pieces are near zero.
+In British Columbia, Ontario and Quebec, however, municipalities with a
+larger business share of the base tax business more heavily relative to
+homes (coefficients +1.39, +1.04 and +0.38), which is the mechanism the
+hypothesis describes.</p>
+<p><strong>User fees.</strong> Fee reliance is similar in low- and
+high-rate municipalities in British Columbia, Ontario and Quebec. In
+Alberta, low-rate municipalities rely much less on fees (6% of spending
+in the lowest-rate quarter, 28% in the highest), so fees there go with
+higher property tax rates, not lower ones. The decomposition cannot say
+whether fees substitute for taxes within a municipality over time;
+average changes in the fee piece were close to zero in every province
+and period.</p>
+<p><strong>Transfers.</strong> Transfers are larger, relative to
+spending, in municipalities whose rates are higher, so they compress
+differences in rates. That is what an equalizing grant would do. Whether
+an extra dollar of transfers lowers a municipality’s levy is a different
+question that this arithmetic does not answer.</p>
+<p><strong>Spending demand.</strong> Supported outside Alberta: spending
+per resident is the second-largest piece in Ontario, British Columbia
+and Quebec, and growth in spending per resident is the largest upward
+force on rates in every province and period.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>Arithmetic, not cause.</strong> The pieces are determined
+together through the budget. A piece’s share says how it lines up with
+rates, not what it does to them.</li>
+<li><strong>Quebec.</strong> The levy uses adopted rates on residential
+and business property only. Service charges, sector taxes and taxes on
+other classes fall into “other revenue”, which is about 45% of spending
+at the median, and the fees series changes definition in 2023. Quebec’s
+results are the least reliable.</li>
+<li><strong>British Columbia transfers</strong> include capital grants
+and show a break around 2017 that is offset in “other revenue”. Its 2014
+to 2019 changes in those two pieces should not be read.</li>
+<li><strong>Per-resident measures.</strong> Resort and seasonal
+municipalities have few permanent residents, so they appear rich in base
+and high in spending per resident.</li>
+<li><strong>Alberta</strong> has no population figure for 2020 to 2022,
+so those years are missing.</li>
+<li><strong>Transfers are defined differently by province</strong>: all
+purposes in Ontario and British Columbia, provincial operating plus
+federal in Alberta, operating only in Quebec.</li>
+<li><strong>Spending is total reported expenses</strong>, which the
+property tax does not have to cover in full in any year; the difference
+is in “other revenue and surplus”.</li>
+<li><strong>Order of the class split.</strong> Business is taken first,
+so a small part of what is attributed to it could be attributed to other
+classes under a different order.</li>
+</ul>
+<h2 id="what-would-test-the-hypotheses-causally">What would test the
+hypotheses causally</h2>
+<ul>
+<li><strong>Transfers:</strong> a change in grant formulas that altered
+some municipalities’ transfers and not others’, to measure how much of a
+lost dollar is replaced by the levy.</li>
+<li><strong>Non-residential base:</strong> shocks to the value of
+immobile property, such as changes in Alberta’s assessment of oil and
+gas property, to see whether residential rates respond.</li>
+<li><strong>Owners and tenants:</strong> rates on apartment buildings
+against houses, which requires the multi-residential class in Ontario
+and the six-or-more-dwellings category in Quebec.</li>
+<li><strong>Burden-sharing at reassessment:</strong> whether councils
+shift the levy toward business when residential values rise faster than
+business values.</li>
+</ul>
+<h2 id="files">Files</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R/05k_decompose_rates.R</code></td>
+<td>Builds the decomposition and the ratio analysis</td>
+</tr>
+<tr>
+<td><code>R/07b_decomposition_report.R</code></td>
+<td>Writes this report from the tables</td>
+</tr>
+<tr>
+<td><code>data/rate_decomposition.csv</code></td>
+<td>Pieces by municipality and year</td>
+</tr>
+<tr>
+<td><code>output/tables/rate_decomposition_levels.csv</code></td>
+<td>Variance shares by province</td>
+</tr>
+<tr>
+<td><code>output/tables/rate_decomposition_groups.csv</code></td>
+<td>Quantities by quarter of the residential rate</td>
+</tr>
+<tr>
+<td><code>output/tables/rate_decomposition_changes.csv</code></td>
+<td>Average changes and their shares</td>
+</tr>
+<tr>
+<td><code>output/tables/business_ratio_summary.csv</code>,
+<code>business_ratio_estimates.csv</code></td>
+<td>Business-to-residential ratio</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

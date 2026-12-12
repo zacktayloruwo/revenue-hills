@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Experimental municipal tax analysis</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Experimental municipal tax analysis</h1>
+    <p class="sub">Municipal fiscal information has been collected for all municipalities in BC, Alberta, Ontario, and Québec over at least 15 years. This data is analyzed here in an experimental revenue hills analysis.</p>
+  </div>
+</header>
+
+<div class="controls" id="controls" hidden>
+  <label>Province
+    <select id="province"></select>
+  </label>
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button type="button" role="tab" id="tab-hills" data-tab="hills" aria-controls="pane-hills" aria-selected="true">Revenue hills</button>
+    <button type="button" role="tab" id="tab-corr" data-tab="corr" aria-controls="pane-corr" aria-selected="false">Correlations</button>
+    <button type="button" role="tab" id="tab-rolling" data-tab="rolling" aria-controls="pane-rolling" aria-selected="false">Change over time</button>
+    <button type="button" role="tab" id="tab-why" data-tab="why" aria-controls="pane-why" aria-selected="false">Why rates differ</button>
+  </div>
+  <div class="field" data-for="hills">
+    <span class="lab">Hill drawn from</span>
+    <div class="seg" role="group" aria-label="Estimate used to draw the hill">
+      <button type="button" data-est="same_year" aria-pressed="true">Same-year estimate</button>
+      <button type="button" data-est="lagged_rate" aria-pressed="false">Lagged estimate</button>
+    </div>
+  </div>
+  <label data-for="hills">Colour by
+    <select id="colour"></select>
+  </label>
+  <label class="check" data-for="hills"><input type="checkbox" id="zoom"> Zoom to observed rates</label>
+  <label class="grow" data-for="hills">Find a municipality
+    <input id="search" list="muni-list" placeholder="Type a name" autocomplete="off">
+    <datalist id="muni-list"></datalist>
+  </label>
+  <label class="grow" data-for="why">Find a municipality
+    <input id="search-why" list="muni-list" placeholder="Type a name" autocomplete="off">
+  </label>
+  <div class="field" data-for="corr">
+    <span class="lab">Sort each panel</span>
+    <div class="seg" role="group" aria-label="Order of characteristics in each panel">
+      <button type="button" data-sort="value" aria-pressed="true">By value</button>
+      <button type="button" data-sort="name" aria-pressed="false">By name</button>
+    </div>
+  </div>
+</div>
+
+<div id="status" class="status">Loading data…</div>
+
+<main id="layout" hidden>
+  <div class="layout pane" id="pane-hills" role="tabpanel" aria-labelledby="tab-hills">
+    <section class="main">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="hills-title">Illustrative revenue hills</h2>
+          <div class="legend" id="legend"></div>
+        </div>
+        <p class="lede">The hill can be drawn two ways. The <strong>same-year estimate</strong> relates this year's change in the tax base to this year's change in the rate; it is large mostly because rates are cut when assessed values rise. The <strong>lagged estimate</strong> uses last year's rate change, which was set before this year's assessment, so it is closer to how taxpayers actually respond and is much smaller. In some cases no statistically significant relationship between the tax rate and the tax base, and therefore between the rate and revenue, can be identified, so no peak is shown.</p>
+        <div class="panels" id="hills"></div>
+        <p class="note" id="hills-note"></p>
+      </div>
+    </section>
+    <aside class="rail" aria-live="polite">
+      <div class="card" id="rail"></div>
+      <div class="card" id="classcard"></div>
+    </aside>
+  </div>
+  <div class="pane" id="pane-corr" role="tabpanel" aria-labelledby="tab-corr" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2 id="corr-title">What goes with a position further along the hill</h2>
+        <div class="legend" id="corr-legend"></div>
+      </div>
+      <p class="lede">Rank correlation between each characteristic and how far a municipality's latest rate sits toward the peak of its hill. Zero means no relationship; 1 or −1 a perfect one.</p>
+      <div class="panels" id="corr"></div>
+      <p class="note">The peak is the same for every municipality in a province, so further along the hill simply means a higher tax rate, and these figures are the same for both estimates. Correlations describe which places have higher rates; they do not show cause. Tax per resident is rate times base per resident, so those two are linked to the rate by construction.</p>
+    </div>
+  </div>
+  <div class="pane" id="pane-rolling" role="tabpanel" aria-labelledby="tab-rolling" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2>How the measured response has changed</h2>
+        <div class="legend" id="rolling-legend"></div>
+      </div>
+      <p class="lede">Change in the tax base that goes with a 1% rise in the rate, estimated in five-year windows. At −1 a rate rise yields no extra revenue.</p>
+      <div class="panels two" id="rolling"></div>
+    </div>
+  </div>
+  <div class="pane stack" id="pane-why" role="tabpanel" aria-labelledby="tab-why" hidden>
+    <div class="card">
+      <div class="card-head">
+        <h2 id="why-title">What accounts for differences in residential rates</h2>
+        <div class="legend" id="why-legend"></div>
+      </div>
+      <p class="lede">The residential rate for municipal purposes can be decomposed into spending, the revenue that offsets it, the amount of home value per resident, and how the tax is shared with other property. This is arithmetic, not a causal estimate: it shows how large each piece is, not what would happen if one changed. <a href="rate_decomposition_report.html" target="_blank" rel="noopener">Read the full report</a> for the method, findings and limits.</p>
+      <div class="panels two" id="why-main"></div>
+      <p class="note" id="why-note"></p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Low-rate and high-rate municipalities</h2></div>
+      <p class="lede">Municipalities are grouped into quarters by their residential rate, averaged over 2017 to 2019. Bars show how far each piece pushes the group's rate above or below the provincial average; they add up to the group's total.</p>
+      <div class="panels" id="why-groups"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Why rates changed</h2></div>
+      <p class="lede">Average change in each piece across municipalities. The pieces add up to the average change in the residential rate.</p>
+      <div class="panels two" id="why-change"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <p><strong>Read with care.</strong> The same-year hill is an illustration, not a causal estimate: councils set the levy and the rate follows, so rates fall when assessed values rise. The lagged estimate is less affected and implies peaks far above any rate charged. Position on a hill is not a measure of how much more a municipality can raise.</p>
+  <p>Documents: <a href="revenue_hills_report.html" target="_blank" rel="noopener">plain-language report</a>; <a href="technical_note.html" target="_blank" rel="noopener">technical note on the revenue hill estimates</a>; <a href="rate_decomposition_report.html" target="_blank" rel="noopener">what accounts for differences in residential property tax rates</a>.</p>
+  <p>Data: provincial municipal financial returns, Statistics Canada, CMHC. Download: <a href="data/muni.csv">municipal attributes</a>, <a href="data/decomp_muni.csv">rate decomposition by municipality</a>, <a href="data/positions.csv">latest rates and bases</a>, <a href="data/series.csv">annual series</a>.</p>
+  <p>For more information, contact Prof. Zack Taylor, University of Western Ontario, <a href="mailto:zack.taylor@uwo.ca">zack.taylor@uwo.ca</a>.</p>
+</footer>
+
+<div class="tip" id="tip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

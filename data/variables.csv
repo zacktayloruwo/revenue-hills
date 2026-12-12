@@ -1,0 +1,19 @@
+var,label,kind,format,period,note
+population,Population,numeric,int,@fiscal_year,Latest year in the financial return
+density,Population density,numeric,dec1,2021,"Residents per square kilometre, 2021 census"
+size_group,Population group,ordinal,,,By median population over the panel
+urban_group,Urban setting,categorical,,,"Large metro area: metropolitan area of 100,000 or more"
+type,Municipal type,categorical,,,As designated by the province
+income,Median household income,numeric,dollar,2020,2021 census (2020 income)
+dwelling_value,Average dwelling value,numeric,dollar,2021,"Owner-estimated, 2021 census"
+owner_share,Home ownership,numeric,pct1,2021,"Share of households that own, 2021 census"
+base_pc,Tax base per resident,numeric,dollar,@base_year,"Assessed value, all classes, latest year"
+tax_pc,Property tax per resident,numeric,dollar,@base_year,"All classes and purposes, latest year"
+spending_pc,Spending per resident,numeric,dollar,@fiscal_year,"Total expenditure, latest year"
+transfers_pc,Transfers per resident,numeric,dollar,@fiscal_year,"Grants from other governments, latest year"
+bus_ratio,Business-to-residential rate ratio,numeric,dec2,@ratio_year,Business rate divided by residential rate
+base_growth_5y,"Tax base growth, 5 years",numeric,pct1,@growth_span,Change in assessed value over the latest five years
+rate_change_5y,"Tax rate change, 5 years",numeric,pct1,@growth_span,Change in the overall rate over the latest five years
+starts_rate,"Housing starts per 1,000 dwellings",numeric,dec1,@starts_span,"Annual average, latest five years; urban centres only (CMHC)"
+businesses_per_1000,"Businesses per 1,000 residents",numeric,dec1,@biz_year,"Businesses with employees, latest December count"
+crime,Crime Severity Index,numeric,dec1,@crime_year,Latest year; figure of the police service covering the municipality

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-12-12" />
+  <title>Property tax revenue hills in four Canadian provinces: technical note for review</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+  <style type="text/css">body{max-width:52rem;margin:2rem auto;padding:0 1rem;font:16px/1.5 Georgia,serif;color:#222}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:1.8rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse;font:13.5px/1.35 -apple-system,Helvetica,Arial,sans-serif;margin:1rem 0;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid #ddd;padding:4px 9px;text-align:left;vertical-align:top}th{border-bottom:2px solid #888}
+code{font-size:.88em}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Property tax revenue hills in four Canadian provinces:
+technical note for review</h1>
+<p class="date">2026-12-12</p>
+</header>
+<h2 id="purpose">Purpose</h2>
+<p>This is a prototype replication and extension of Bird, Slack and
+Tassonyi (2012, ch. 8), who estimated the elasticity of the municipal
+property tax base with respect to the tax rate for Ontario and located
+municipalities on a “revenue hill”. We ask the same question with
+municipal panels for Alberta, British Columbia, Ontario and Quebec. We
+would like an assessment of the identification argument below and advice
+on a better design.</p>
+<p><strong>Summary.</strong> The contemporaneous elasticity of the
+assessed base with respect to the rate is large and negative (−0.28 to
+−1.01), as in the original. We think most of it is not behavioural:
+councils fix the levy and solve for the rate, so the rate is
+approximately levy/base and the regression recovers the reassessment
+cycle. Estimates using predetermined rates, physical outcomes and
+outcomes measured outside the assessment roll are near zero.</p>
+<h2 id="data">Data</h2>
+<p>Annual municipality × property class panels built from provincial
+financial returns. Classes: residential, business (commercial and
+industrial combined).</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Alberta</th>
+<th>British Columbia</th>
+<th>Ontario</th>
+<th>Quebec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Years (first differences)</td>
+<td>2010–2024</td>
+<td>2010–2025</td>
+<td>2003–2025</td>
+<td>2018–2025</td>
+</tr>
+<tr>
+<td>Municipalities, residential</td>
+<td>350</td>
+<td>161</td>
+<td>419</td>
+<td>1,109</td>
+</tr>
+<tr>
+<td>Observations, residential</td>
+<td>5,073</td>
+<td>2,568</td>
+<td>9,157</td>
+<td>8,698</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Equalized assessment (year t+1 figure, which is built from year t
+values)</td>
+<td>Assessed value, reassessed annually</td>
+<td>Current value assessment; four-year cycles with phase-in; frozen
+since 2020</td>
+<td>Assessment “uniformized” to market value by the province’s
+comparative factor</td>
+</tr>
+<tr>
+<td>Rate</td>
+<td>Statutory mill rates: municipal, education and seniors’
+requisition</td>
+<td>Statutory rates by class and purpose</td>
+<td>Tax levied / assessment</td>
+<td>Tax / uniformized assessment; adopted rates per $100 of roll value
+also available</td>
+</tr>
+</tbody>
+</table>
+<p>The rate is the total rate on the class, including parts set by other
+bodies (school, regional). Observations with |Δ ln base| or |Δ ln rate|
+above 0.75 are dropped (under 0.3% in every province). Amalgamated or
+restructured municipalities are not spliced.</p>
+<p>Auxiliary data: census (2001–2021, by census subdivision on constant
+boundaries): dwellings, household income, owner-reported dwelling value,
+employment; CMHC housing starts (urban centres, 2009–2025); Statistics
+Canada business counts with employees (municipal detail mainly
+2022–2026); Crime Severity Index by police service (1998–2025); spending
+by function, transfers and other own-source revenue from the same
+financial returns.</p>
+<h2 id="baseline-specification">Baseline specification</h2>
+<p>For municipality <em>i</em>, class <em>c</em>, year <em>t</em>,
+estimated separately by province and class:</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><msub><mi>B</mi><mrow><mi>i</mi><mi>c</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>β</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo></mrow><msub><mi>τ</mi><mrow><mi>i</mi><mi>c</mi><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>λ</mi><mi>t</mi></msub><mo>+</mo><msub><mi>ε</mi><mrow><mi>i</mi><mi>c</mi><mi>t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta \ln B_{ict} = \beta\, \Delta \ln \tau_{ict} + \lambda_t + \varepsilon_{ict}</annotation></semantics></math></p>
+<p>OLS with year effects; standard errors clustered by municipality
+(HC1). Revenue is τB, so d ln R / d ln τ = 1 + β and the peak of the
+hill is at β = −1. The estimators are hand-written (lm plus
+<code>sandwich</code>; just-identified 2SLS with a clustered first-stage
+F). They were cross-checked against an independent Python implementation
+(statsmodels OLS on explicit dummies with clustered covariance; 2SLS by
+two explicit stages) for the baseline, lagged, region × year and
+instrumented models in every province and class: 49 coefficients agree
+to 1e-13 and the standard errors to 1e-15
+(<code>checks/crosscheck_estimators.py</code>). They have not been run
+through <code>fixest</code>, which is not installed here.</p>
+<h2 id="the-identification-problem">The identification problem</h2>
+<p>Canadian municipalities are levy-budgeters: council sets the levy L,
+and τ = L/B. Then Δ ln τ = Δ ln L − Δ ln B, and a regression of Δ ln B
+on Δ ln τ has a mechanical coefficient of −1 on whatever variation in τ
+comes from B, including pure revaluation with no change in the stock of
+property. This is division bias with the regressor constructed from the
+dependent variable; where the rate is statutory (BC) the same thing
+happens through council behaviour rather than arithmetic. The
+coefficient is therefore a variance share: the fraction of rate
+variation due to base revaluation rather than levy changes.</p>
+<p>Three implications are testable, and each holds:</p>
+<ol type="1">
+<li>β should be near −1 where reassessment is annual and near 0 where
+assessments are frozen.</li>
+<li>β should shrink when the rate change is predetermined or the base is
+measured physically.</li>
+<li>Outcomes not taken from the assessment roll should not respond.</li>
+</ol>
+<h2 id="results">Results</h2>
+<p>Coefficient on the rate change; clustered standard errors in
+parentheses.</p>
+<p><strong>Residential</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Alberta</th>
+<th>BC</th>
+<th>Ontario</th>
+<th>Quebec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Baseline (same-year rate)</td>
+<td>−0.28 (0.03)</td>
+<td>−1.02 (0.04)</td>
+<td>−0.69 (0.03)</td>
+<td>−0.44 (0.02)</td>
+</tr>
+<tr>
+<td>2. Lagged rate change, Δ ln τ at t−1</td>
+<td>−0.05 (0.01)</td>
+<td>−0.31 (0.03)</td>
+<td>−0.22 (0.02)</td>
+<td>0.08 (0.01)</td>
+</tr>
+<tr>
+<td>3. 2SLS, instrument = change in externally set rate</td>
+<td>−0.34 (0.06)</td>
+<td>−0.92 (0.09)</td>
+<td>−0.73 (0.10)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>4. Region × year effects (CMA/CA, else census division)</td>
+<td>−0.24 (0.03)</td>
+<td>−0.94 (0.07)</td>
+<td>−0.37 (0.04)</td>
+<td>−0.38 (0.02)</td>
+</tr>
+<tr>
+<td>5. Region × year effects + all controls</td>
+<td>−0.24 (0.03)</td>
+<td>−0.86 (0.08)</td>
+<td>−0.21 (0.03)</td>
+<td>−0.40 (0.02)</td>
+</tr>
+<tr>
+<td>6. As 5, lagged rate change</td>
+<td>−0.02 (0.02)</td>
+<td>−0.03 (0.05)</td>
+<td>−0.12 (0.02)</td>
+<td>0.12 (0.02)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Business</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Model</th>
+<th>Alberta</th>
+<th>BC</th>
+<th>Ontario</th>
+<th>Quebec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Baseline</td>
+<td>−0.21 (0.03)</td>
+<td>−0.39 (0.06)</td>
+<td>−0.38 (0.06)</td>
+<td>−0.37 (0.02)</td>
+</tr>
+<tr>
+<td>2. Lagged rate change</td>
+<td>−0.04 (0.02)</td>
+<td>−0.15 (0.03)</td>
+<td>−0.02 (0.03)</td>
+<td>0.13 (0.02)</td>
+</tr>
+<tr>
+<td>5. Region × year effects + all controls</td>
+<td>−0.20 (0.03)</td>
+<td>−0.14 (0.08)</td>
+<td>−0.13 (0.06)</td>
+<td>−0.31 (0.04)</td>
+</tr>
+<tr>
+<td>6. As 5, lagged rate change</td>
+<td>−0.03 (0.03)</td>
+<td>−0.09 (0.05)</td>
+<td>0.00 (0.04)</td>
+<td>0.06 (0.02)</td>
+</tr>
+</tbody>
+</table>
+<p>“All controls”: changes in the business/residential tax ratio,
+spending per capita in nine functions, developer charges, sales of
+services, licence revenue, provincial and federal transfers per capita,
+population, and the other class’s base. Ontario controls start in 2009.
+The crime index, added separately, moves no coefficient by more than
+0.01.</p>
+<p><strong>Tests of the mechanical interpretation</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ontario, years with no change in assessed values (2005, 2007, 2008,
+2021–2025) vs reassessment and phase-in years</td>
+<td>Residential −0.06 (0.02) vs −0.78 (0.03); business 0.07 (0.07) vs
+−0.49 (0.08)</td>
+</tr>
+<tr>
+<td>Ontario, five-year rolling windows, residential</td>
+<td>−0.91 (2003–2007) → −0.52 (2012–2016) → −0.07 (2021–2025)</td>
+</tr>
+<tr>
+<td>Quebec, rate adopted by council per $100 of roll value (not computed
+from the base)</td>
+<td>Residential 0.01 (0.01); business 0.14 (0.02)</td>
+</tr>
+<tr>
+<td>Ontario, physical growth of the base (growth in full assessed value
+in years with no revaluation)</td>
+<td>Residential −0.07 (0.03); business −0.06 (0.08)</td>
+</tr>
+<tr>
+<td>Alberta, taxable roll implied by levy / mill rate instead of
+equalized assessment (more mechanical by construction)</td>
+<td>Residential −0.69 (0.05); business −0.65 (0.05), against −0.28 and
+−0.21</td>
+</tr>
+<tr>
+<td>Event-study leads (local projections, base at t−h on rate change at
+t)</td>
+<td>Significant pre-trends in most samples, e.g. Ontario residential
+0.90 (0.07) at h = −4; BC residential 0.35 (0.10)</td>
+</tr>
+</tbody>
+</table>
+<p>The external-rate instrument (row 3) is strong (first-stage F of 250
+to 1,200) but does not address the problem: externally set rates are
+also cut when assessed values rise, so the exclusion restriction fails
+for the same reason OLS does. A second instrument, the change in the tax
+ratio, is weak outside Quebec business (F of 1 to 41).</p>
+<p><strong>Outcomes from outside the assessment roll</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Specification</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Occupied dwellings (census), five-year differences, with census
+controls and region × interval effects</td>
+<td>Δ ln dwellings on Δ ln residential rate</td>
+<td>AB 0.11 (0.04); BC −0.09 (0.08); ON −0.08 (0.03); QC 0.01
+(0.02)</td>
+</tr>
+<tr>
+<td>Assessed base, same five-year design, for comparison</td>
+<td>Δ ln base on Δ ln rate</td>
+<td>AB −0.38 (0.07); BC −0.95 (0.09); ON −0.56 (0.04); QC −0.25
+(0.03)</td>
+</tr>
+<tr>
+<td>Housing starts / census dwelling stock (CMHC), annual, municipality
+and year effects, 538 urban municipalities</td>
+<td>on Δ ln residential rate</td>
+<td>Pooled −0.001 (0.003); BC −0.027 (0.009), falling to −0.012 (0.021)
+with region × year effects</td>
+</tr>
+<tr>
+<td>Businesses with employees (Statistics Canada), annual, mainly
+2023–2025</td>
+<td>Δ ln count on Δ ln business rate</td>
+<td>Pooled 0.002 (0.011); assessed business base on the same sample
+−0.46 (0.03)</td>
+</tr>
+<tr>
+<td>Owner-reported dwelling value (census), five-year differences with
+controls</td>
+<td>Δ ln value on Δ ln rate</td>
+<td>BC −0.47 (0.12); ON −0.11 (0.07); AB −0.10 (0.08); QC −0.01
+(0.04)</td>
+</tr>
+</tbody>
+</table>
+<p>The last row is the only non-roll outcome that responds. It is the
+capitalization margin, but it is equally consistent with reverse
+causation (values rise, rates are cut).</p>
+<p><strong>Checks on the five-year dwellings model.</strong> The first
+row of the table above, Δ ln occupied dwellings on Δ ln residential rate
+with income and employment controls and region × interval effects,
+re-estimated (<code>R/05h_estimate_dwellings_checks.R</code>). Alberta
+and BC have two intervals (2011–2016, 2016–2021), Ontario four, Quebec
+one.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>Alberta</th>
+<th>BC</th>
+<th>Ontario</th>
+<th>Quebec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>0.11 (0.04)</td>
+<td>−0.09 (0.08)</td>
+<td>−0.08 (0.03)</td>
+<td>0.01 (0.02)</td>
+</tr>
+<tr>
+<td>Dropping the 10 rows with the largest influence on the
+coefficient</td>
+<td>0.10 (0.03)</td>
+<td>−0.12 (0.06)</td>
+<td>−0.07 (0.03)</td>
+<td>0.02 (0.02)</td>
+</tr>
+<tr>
+<td>2011–2016 only</td>
+<td>0.04 (0.05)</td>
+<td>0.04 (0.12)</td>
+<td>0.01 (0.05)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>2016–2021 only</td>
+<td>0.15 (0.07)</td>
+<td>−0.18 (0.13)</td>
+<td>−0.12 (0.09)</td>
+<td>0.01 (0.02)</td>
+</tr>
+<tr>
+<td>Weighted by dwellings</td>
+<td>0.01 (0.11)</td>
+<td>0.03 (0.03)</td>
+<td>0.22 (0.14)</td>
+<td>0.01 (0.03)</td>
+</tr>
+<tr>
+<td>Controlling for Δ ln assessed base</td>
+<td>0.20 (0.05)</td>
+<td>0.22 (0.14)</td>
+<td>0.08 (0.04)</td>
+<td>0.05 (0.03)</td>
+</tr>
+<tr>
+<td>Municipal rate, entered with the external rate</td>
+<td>0.02 (0.02)</td>
+<td>−0.02 (0.05)</td>
+<td>−0.03 (0.02)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>External rate, entered with the municipal rate</td>
+<td>0.02 (0.02)</td>
+<td>−0.20 (0.14)</td>
+<td>−0.01 (0.05)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Rate change of the previous interval</td>
+<td>−0.04 (0.04)</td>
+<td>0.27 (0.15)</td>
+<td>−0.04 (0.04)</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Reverse: Δ ln rate on dwelling growth of the previous interval</td>
+<td>0.05 (0.09)</td>
+<td>−0.29 (0.11)</td>
+<td>−0.13 (0.05)</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<p>Neither significant baseline coefficient is robust. Alberta’s is not
+an outlier artefact but is confined to 2016–2021 and to smaller
+municipalities; Ontario’s changes sign under weighting and with base
+growth held fixed. Controlling for base growth moves every coefficient
+upward, as expected if rate and base changes share a mechanical
+component. In BC and Ontario, past dwelling growth predicts a lower
+subsequent rate change, which is evidence of reverse causation at this
+horizon. We read the dwellings margin as showing no reliable response in
+either direction.</p>
+<p><strong>Heterogeneity and current position.</strong> Interactions by
+population and urban setting show larger same-year coefficients in
+larger and more urban municipalities in most comparisons, which is also
+where reassessment-driven variation is largest. Using the lagged rate
+over the most recent eight years, 1 + β is 0.96 (Alberta), 0.71 (BC),
+0.77 (Ontario) and 1.08 (Quebec) for the residential class, and 0.98,
+0.90, 0.93 and 1.13 for business; the lowest group value is 0.36
+(Ontario residential, municipalities of 100,000 and over). A
+semi-elasticity version (Δ ln B on Δτ in percentage points, peak at
+−1/coefficient) puts lagged-measure peak rates at 4.9% (BC) and 7.6%
+(Ontario) against median rates of 0.59% and 1.37%, far outside the
+support of the data.</p>
+<p><strong>A first attempt at outside variation: Ontario’s business
+education tax cuts.</strong> The province sets the education rate on
+business property. Rates differed widely across municipalities in 2007
+(10th to 90th percentile 1.06% to 2.32% of assessed value) and were cut
+twice: toward a ceiling over 2008–2014, and to a uniform 0.88% in 2021.
+The dose is the fall in a municipality’s education rate in percentage
+points (2007–2014: median 0.44, 90th percentile 1.01; 2020–2021: median
+0.11, 90th percentile 0.33). Cross-sectional regressions of the change
+in the log base since the base year on the dose, year by year, HC1
+standard errors; long-difference 2SLS of Δ ln base on Δ ln rate with the
+dose as instrument (<code>R/05i_estimate_ontario_bet.R</code>).
+Commercial and industrial property are estimated separately because
+their rates and trends differ.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>First stage: Δ total rate per point of dose</th>
+<th>Pre-period coefficients</th>
+<th>Elasticity, 2SLS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2008–2014, commercial</td>
+<td>−0.90 (0.12) by 2014</td>
+<td>0.18 (0.05) in 2002, declining to 0.02 in 2006</td>
+<td>0.26 (0.27) to 2014; −0.04 (0.26) to 2019; −0.33 (0.24) to 2019
+controlling for 2002–2007 growth</td>
+</tr>
+<tr>
+<td>2008–2014, industrial</td>
+<td>−0.80 (0.16) by 2014</td>
+<td>0.09 (0.04) in 2002; 0.02 to 0.05 after</td>
+<td>0.23 (0.34) to 2014; 0.58 (0.37) to 2019</td>
+</tr>
+<tr>
+<td>2021, commercial</td>
+<td>−0.99 (0.02) in 2021</td>
+<td>−0.02 (0.04), −0.01 (0.04), 0.04 (0.03) in 2017–2019</td>
+<td>0.04 (0.11) to 2022; −0.18 (0.18) to 2024</td>
+</tr>
+<tr>
+<td>2021, industrial</td>
+<td>−0.77 (0.11) in 2021</td>
+<td>0.15 (0.08), 0.06 (0.06), 0.02 (0.04) in 2017–2019</td>
+<td>−1.35 (0.70) to 2022; −1.35 (0.71) to 2024</td>
+</tr>
+</tbody>
+</table>
+<p>The 2008–2014 episode is not clean: exposed municipalities were
+already on a declining relative path before 2007, and the pooled
+business base falls with the dose afterwards (the wrong sign), which
+reflects that trend and the industrial share. The 2021 episode is
+better: assessed values were frozen, so the base moves only through
+physical change, the first stage is close to one, and commercial
+pre-period coefficients are near zero. It gives a commercial elasticity
+indistinguishable from zero with a 95% interval of about −0.18 to 0.26
+after one year and −0.53 to 0.17 after three. The industrial estimate is
+large and negative but appears in the year of the cut, weakens with
+region effects (0.19 (0.28) per point of dose by 2024) and rests on a
+weaker first stage; we would not rely on it. These are rate cuts, over
+at most four years.</p>
+<p><strong>Identifier corrections, 12 December 2026.</strong> British
+Columbia’s source files spell some municipal names inconsistently across
+years and four districts became cities; earlier versions split 14
+municipalities into two series each. They are now single series (161
+municipalities, previously 175 identifiers), which adds about 45
+observations to each BC model and moves BC coefficients by at most 0.01
+to 0.03 in the tables above. Seven CMHC areas attached to a same-named
+neighbour were reassigned, 40 municipalities gained a census code, and
+about 40 agglomeration and unorganized-territory records were removed
+from Quebec’s all-class series. No conclusion changes.</p>
+<p><strong>Quebec definitions, corrected 12 December 2026 after reading
+the coded forms.</strong> (i) Quebec’s all-property series is the
+realized global tax rate (<em>taux global de taxation réel</em>). Its
+numerator excludes the amount by which taxes on non-residential property
+exceed the basic rate, so it is a basic-rate equivalent, not an average
+over classes; it is reported for nearly all municipalities to 2021 and
+for 10–16 afterwards. (ii) Montréal, Québec City and Longueuil leave the
+provincial budget page with rates by category blank until 2025 (2023)
+because they have no single rate per category: Montréal’s general rate
+took 13 values across 19 boroughs in 2019–2020 and Québec City sets
+rates for 11 former-municipality sectors. Value-weighted adopted rates
+on the panel’s definition (general tax plus whole-territory special
+taxes on value, per $100 of roll value, rescaled to uniformized value)
+are built from city sources (<code>R/03h</code>). <em>Montréal,
+2021–2025</em>: from the city’s open tax-account data, aggregated by tax
+line; general, water, roads and ARTM taxes ÷ value taxed by the general
+tax. <em>Montréal, 2019–2020</em>: the city’s published rate table by
+borough (same four taxes), averaged with each borough’s 2021 taxed value
+by category from the tax accounts (2020 and 2021 share a roll; 2019
+weights are approximate). The share of non-residential value in the
+lower-rate first slice ($500,000 in 2019, $625,000 in 2020) is computed
+from the 2021 accounts at $625,000 for 2020 (18.4%) and at $560,000 for
+2019 (17.2%; threshold scaled for the change of roll, an assumption).
+Result: residential 0.746 (2019), 0.732 (2020); business 3.482, 3.410;
+against 0.709 and 3.290 in 2021. Exact weights; reproduces the
+provincial 2025 general rate (0.4638) and base (383 against 387
+billion). These replace the provincial 2025 figure, which gives the
+general tax only (0.44% against 0.52% residential on uniformized value).
+<em>Québec City, 2017–2021 and 2025</em>: each sector’s published
+combined rate is the city’s general tax plus a special tax for that
+former municipality’s debts. The debt tax is a sector tax and is
+excluded (as Montréal’s old-city debt taxes are); it is why the
+provincial 2025 figure (0.745 residential) is replaced by the general
+tax (0.733). The city’s budgets show the general tax is one rate
+city-wide for non-residential property in every year and for residential
+property from 2020; in 2017–2019 four small sectors (Vanier, Cap-Rouge,
+Loretteville, Val-Bélair, about 12% of population) had their own
+residential general rate, and only there are weights used (2001
+populations, entered from memory; the weighted rate is within 0.6% of
+the common rate). Non-residential 2017 is the median transitional class.
+Roll base from the forecast global rate page (p7509), which stops in
+2021, so 2022–2024 are missing. <em>Longueuil, 2019–2020</em>: secondary
+source. General tax rates by sector as printed in Le Courrier du Sud (27
+November 2019); the city’s budgets for these years could not be
+obtained. Sectors weighted by 2001 populations of the former
+municipalities (entered from memory); categories combined by taxed value
+implied by budgeted general-tax revenue (S63 line 1, used for weights
+only). Residential 0.909, 0.932; business 2.819, 2.893 per $100 of roll
+value. Sector rates differ by under 2% (residential) and 7% (business);
+the year-on-year change is 2.2–3.4% in every sector, so the one
+difference this adds is insensitive to the weights. Longueuil 2023 on is
+unchanged (provincial page). Two earlier fill-ins were withdrawn because
+each put the cities on a broader measure than other municipalities:
+rates built from the realized global rate and the non-residential
+premium of page S33, and all budgeted taxes by category. Rule: one rate
+definition per estimation sample. The two cities add 22 city-year
+differences; no unweighted coefficient moves by more than 0.01. (iii)
+The agglomeration tax is added for the three central municipalities
+whose agglomeration levies one; budget years 2022–2023, when the
+agglomeration page is not in the files, are set to missing for them.</p>
+<p><strong>Quebec: parallel all-in panel (<code>R/05j</code>).</strong>
+Budget pages S63–S64 give all budgeted taxes by property category for
+municipalities using varied rates (401 in 2017, 498 in 2025; the three
+large cities throughout). All-in rate = taxes on the class ÷ uniformized
+assessment; it includes sector taxes and taxes on another base. The
+adopted residential rate is a median 0.69–0.71 of it in every year;
+business 0.93–0.96.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th>Residential, same year</th>
+<th>Residential, lagged</th>
+<th>Business, same year</th>
+<th>Business, lagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adopted rate, common sample</td>
+<td>−0.55 (0.02)</td>
+<td>0.02 (0.02)</td>
+<td>−0.39 (0.03)</td>
+<td>0.15 (0.02)</td>
+</tr>
+<tr>
+<td>All-in rate, common sample</td>
+<td>−0.20 (0.02)</td>
+<td>0.00 (0.01)</td>
+<td>−0.33 (0.02)</td>
+<td>0.07 (0.02)</td>
+</tr>
+<tr>
+<td>On-value part only, common sample</td>
+<td>−0.31 (0.02)</td>
+<td>0.01 (0.01)</td>
+<td>−0.43 (0.03)</td>
+<td>0.11 (0.02)</td>
+</tr>
+<tr>
+<td>All-in rate, all available (incl. the three cities)</td>
+<td>−0.20 (0.02)</td>
+<td>0.01 (0.01)</td>
+<td>−0.32 (0.02)</td>
+<td>0.08 (0.02)</td>
+</tr>
+</tbody>
+</table>
+<p>Common sample: 3,426 residential and 3,090 business
+municipality-years. The lagged response is near zero on every measure;
+the same-year coefficient depends on the measure. Limits of the all-in
+rate: under half the municipalities, mostly larger; computed from the
+base (division bias); includes flat charges that are not a rate on
+value; budgeted, not audited. Why the residential same-year coefficient
+is so much smaller with it is not explained.</p>
+<p><strong>Inflation and elections in the rate equation.</strong> A
+separate question is whether inflation or election timing restrains
+councils. Both vary only by province and year (65 province-years), so
+these models drop year effects and cluster by province-year. Growth in
+the municipal levy rises by 0.56 (0.13) points per point of the previous
+year’s provincial CPI inflation; current-year inflation adds −0.05
+(0.12). Excluding the year after the 2022 spike the coefficient is 0.80
+(0.18), and levies grew 5% to 8% in 2024–2025 after inflation fell,
+which reads as smoothing a cost shock. Election-year and post-election
+coefficients, with year effects, are −0.25 (0.36) and 0.01 (0.31).
+Interactions of lagged inflation with the 2016 share aged 65 and over,
+median income and ownership, with province × year effects, are all
+within 0.02 of zero. We do not think inflation is a usable instrument
+for the rate: it is common within a province, nearly collinear across
+provinces, and affects property values directly.</p>
+<p><strong>Correction, 12 December 2026.</strong> Alberta’s rate
+previously added the education rate for opted-out school boards to the
+general education rate. They are alternatives, not components, and about
+half of municipalities reported both through 2018, so the total rate was
+overstated for those municipalities and fell spuriously in 2019.
+Removing the double count roughly doubles Alberta’s same-year
+coefficients (residential −0.14 to −0.28; business −0.16 to −0.21),
+consistent with attenuation from noise in the rate. Lagged coefficients
+remain near zero. Other provinces are unaffected; pooled figures move
+slightly.</p>
+<h2 id="our-reading">Our reading</h2>
+<ul>
+<li>The baseline coefficient is not an elasticity of the tax base. It
+tracks the frequency of reassessment across provinces (BC annual, about
+−1; Alberta, where the base is an equalized measure one step removed
+from the roll, about −0.2 to −0.3) and within Ontario over time.</li>
+<li>The lagged-rate coefficients (0 to −0.3) are an upper bound on the
+short-run behavioural response in absolute value, since multi-year
+phase-ins and persistent price trends still contaminate them (see the
+pre-trends). Quebec’s positive lagged coefficients fit this: triennial
+rolls generate serially correlated revaluation.</li>
+<li>Quantity margins (dwellings, starts, business counts) show no
+negative response at one- to five-year horizons, with fairly tight
+intervals for starts and dwellings. The one significant coefficient is
+positive (Alberta dwellings, 0.11), the wrong sign for a behavioural
+response. It is not robust (see the checks above), and we have no
+explanation for it.</li>
+<li>We therefore cannot locate a revenue peak, and conclude only that
+municipalities are on the rising side of the hill.</li>
+</ul>
+<h2 id="known-weaknesses-and-questions-for-the-reviewer">Known
+weaknesses, and questions for the reviewer</h2>
+<ol type="1">
+<li><strong>Little exogenous variation in rates.</strong> Apart from the
+Ontario education-tax episodes above, everything is a bound or a
+falsification test. Is the dose design credible, and how should the
+2008–2014 pre-trends be handled? Other candidates we have not pursued:
+BC’s 2018–2019 additional school tax, tax-ratio rules, border-pair
+designs within metropolitan areas, levy-limit or referendum rules. Which
+of these is most credible for separating capitalization from quantity
+responses?</li>
+<li><strong>Decomposing the mechanical part directly.</strong> Since Δ
+ln τ = Δ ln L − Δ ln B, would regressing base outcomes on Δ ln L (levy
+growth) conditional on predicted revaluation be a cleaner estimand? Is
+there a standard correction for division bias when the regressor is a
+ratio with the dependent variable in the denominator and the numerator
+is a choice variable?</li>
+<li><strong>Pre-trends.</strong> Leads are significant in 10 of 13
+samples. Is there a defensible dynamic specification (e.g. controlling
+for lagged base growth, or municipality-specific trends) given T between
+8 and 23?</li>
+<li><strong>Inference.</strong> Clustering is by municipality only.
+Regional housing shocks suggest spatial or two-way clustering; region ×
+year effects absorb singletons and are estimated by within-demeaning
+with a degrees-of-freedom rescaling.</li>
+<li><strong>Measurement.</strong> Bases are not comparable across
+provinces (equalized, annually reassessed, phased-in, uniformized).
+Ontario 2009–2011 values for about 80 municipalities are reconstructed
+from weighted assessment and interpolated tax ratios. The business class
+pools commercial and industrial property. Police-service and CMHC
+geographies are matched to municipalities by name and have not been
+hand-checked.</li>
+<li><strong>Short and unusual windows.</strong> Quebec’s panel is
+2018–2025; business counts cover the pandemic recovery; Ontario’s
+assessments have been frozen at 2016 values since 2020.</li>
+<li><strong>Multiple testing.</strong> Many specifications were run;
+none was pre-specified.</li>
+</ol>
+<h2 id="code-and-data">Code and data</h2>
+<p>The accompanying package holds eight analysis files (after ingest and
+cleaning), the estimation scripts and a codebook.
+<code>Rscript run_estimates.R</code> re-estimates every table in under a
+minute; <code>README.md</code> maps scripts to inputs and outputs, and
+<code>CODEBOOK.md</code> describes each column.
+<code>R/utils_estimation.R</code> holds the three estimators. Model
+labels in each script’s header match the <code>model</code> column of
+its output table (<code>output/tables/estimates.csv</code> holds the
+1,230 main coefficients). The ingest code that builds the files from
+provincial returns is not in the package but is available.</p>
+</body>
+</html>
